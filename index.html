@@ -350,20 +350,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </section>
 
-<section id="gioco">
-  <div class="wrap">
-    <p class="occhiello">Gioco rapido</p>
-    <h2>Você conhece a Itália <i>além de Roma?</i></h2>
-    <div class="gioco rv">
-      <div id="g">
-        <div class="top"><span id="cont">1 de 5</span><span>Qual é a região?</span></div>
-        <p class="indizio" id="indizio"></p>
-        <div class="ops" id="ops"></div>
-      </div>
-      <div class="fine" id="fine"><b id="punti"></b><p>Cada pista dessas pode virar um episódio, contado por quem mora lá.</p><button class="btn" type="button" id="ancora">Gioca ancora</button></div>
-    </div>
-  </div>
-</section>
 
 <section id="formati">
   <div class="wrap">
@@ -408,14 +394,6 @@ burger.onclick=()=>{const a=nav.classList.toggle('aperto');burger.setAttribute('
 document.querySelectorAll('.menu a').forEach(a=>a.onclick=()=>nav.classList.remove('aperto'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-const giri=[['Aqui nasceu a pizza margherita, de frente para o Vesúvio.','Campânia'],['Montanhas pontiagudas, esqui no inverno e trilhas no verão.','Dolomitas'],['Os trulli: casinhas de pedra com teto em forma de cone.','Puglia'],['Cannoli, praias e o vulcão Etna.','Sicília'],['Ponte Vecchio e o berço do Renascimento.','Toscana']];
-const tutti=['Campânia','Dolomitas','Puglia','Sicília','Toscana','Lombardia','Vêneto'];let r=0,ok=0;const ops=document.getElementById('ops');
-const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-function monta(){const [f,c]=giri[r];document.getElementById('indizio').textContent=f;document.getElementById('cont').textContent=(r+1)+' de '+giri.length;ops.replaceChildren();
- mix([c,...mix(tutti.filter(x=>x!==c)).slice(0,2)]).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{[...ops.children].forEach(x=>x.disabled=true);if(t===c){b.classList.add('si');ok++}else{b.classList.add('no');[...ops.children].find(x=>x.textContent===c).classList.add('si')}setTimeout(()=>{r++;r<giri.length?monta():fim()},750)};ops.appendChild(b)})}
-function fim(){document.getElementById('g').style.display='none';document.getElementById('punti').textContent=ok+' de '+giri.length+(ok>=4?' · Bravo!':'');document.getElementById('fine').classList.add('on')}
-document.getElementById('ancora').onclick=()=>{r=0;ok=0;document.getElementById('g').style.display='';document.getElementById('fine').classList.remove('on');monta()};
-monta();
 </script>
 </body>
 </html>
